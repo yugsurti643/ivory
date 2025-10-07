@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - Ivory Bakery & Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:#FFF8E7;color:#6B4226;}
+header, footer{background:#6B4226;color:white;padding:20px 0;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+header nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+header nav a{text-decoration:none;color:white;font-weight:bold;transition:0.3s;}
+header nav a:hover{color:#E2B7A0;}
+form{max-width:400px;margin:60px auto;background:#FFF1E6;padding:30px;border-radius:15px;box-shadow:5px 5px 15px rgba(0,0,0,0.1);}
+form h2{font-family:'Playfair Display',serif;text-align:center;margin-bottom:30px;color:#6B4226;}
+input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc;}
+button{background:#E2B7A0;color:#6B4226;padding:12px 25px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;transition:0.3s;width:100%;}
+button:hover{background:#6B4226;color:#E2B7A0;}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="specials.html">Specials</a>
+<a href="coffee.html">Coffee</a>
+<a href="cake.html">Cake</a>
+<a href="bread.html">Bread</a>
+<a href="order.html">Order</a>
+<a href="events.html">Events</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+</nav>
+</header>
+
+<form id="signupForm" action=".php" method="POST" onsubmit="return validateForm()">
+<h2>Create Account</h2>
+
+<label>Full Name</label>
+<input type="text" name="fullname" id="fullname" required>
+
+<label>Email</label>
+<input type="email" name="email" id="email" required>
+
+<label>Username</label>
+<input type="text" name="username" id="username" required>
+
+<label>Password</label>
+<input type="password" name="password" id="password" required>
+
+<label>Confirm Password</label>
+<input type="password" name="confirm_password" id="confirm_password" required>
+
+<button type="submit">Sign Up</button>
+</form>
+
+<footer>
+&copy; 2025 Ivory Bakery & Coffee | All Rights Reserved
+</footer>
+
+<script>
+function validateForm(){
+    let pass = document.getElementById('password').value;
+    let confirm = document.getElementById('confirm_password').value;
+    if(pass !== confirm){
+        alert("Passwords do not match!");
+        return false;
+    }
+    return true;
+}
+</script>
+</body>
+</html>

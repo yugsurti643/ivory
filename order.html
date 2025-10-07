@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order - Ivory Bakery & Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:#FFF8E7;color:#6B4226;}
+header, footer{background:#6B4226;color:white;padding:20px 0;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+header nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+header nav a{text-decoration:none;color:white;font-weight:bold;transition:0.3s;}
+header nav a:hover{color:#E2B7A0;}
+section{padding:60px 20px;}
+.section-title{text-align:center;font-family:'Playfair Display',serif;font-size:2.5em;margin-bottom:40px;color:#6B4226;}
+form{max-width:600px;margin:0 auto;background:#FFF1E6;padding:30px;border-radius:15px;box-shadow:5px 5px 15px rgba(0,0,0,0.1);}
+input, select, textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc;}
+button{background:#E2B7A0;color:#6B4226;padding:12px 25px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;transition:0.3s;}
+button:hover{background:#6B4226;color:#E2B7A0;}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="specials.html">Specials</a>
+<a href="coffee.html">Coffee</a>
+<a href="cake.html">Cake</a>
+<a href="bread.html">Bread</a>
+<a href="order.html">Order</a>
+<a href="events.html">Events</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+</nav>
+</header>
+
+<section>
+<h2 class="section-title">Place Your Order</h2>
+<form>
+<label for="name">Full Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+
+<label for="email">Email</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label for="item">Select Item</label>
+<select id="item">
+<option>Chocolate Cake</option>
+<option>Vanilla Latte</option>
+<option>Butter Croissant</option>
+<option>Baguette</option>
+</select>
+
+<label for="quantity">Quantity</label>
+<input type="number" id="quantity" min="1" value="1" required>
+
+<label for="notes">Special Instructions</label>
+<textarea id="notes" rows="4" placeholder="Any additional notes..."></textarea>
+
+<button type="submit">Submit Order</button>
+</form>
+</section>
+
+<footer>
+&copy; 2025 Ivory Bakery & Coffee | All Rights Reserved
+</footer>
+</body>
+</html>

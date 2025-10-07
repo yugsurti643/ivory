@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bread - Ivory Bakery & Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:#FFF8E7;color:#6B4226;}
+header, footer{background:#6B4226;color:white;padding:20px 0;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+header nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+header nav a{text-decoration:none;color:white;font-weight:bold;transition:0.3s;}
+header nav a:hover{color:#E2B7A0;}
+.items-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:40px 0;}
+.item-card{background:#FFF1E6;padding:20px;border-radius:15px;box-shadow:5px 5px 15px rgba(0,0,0,0.1);width:250px;text-align:center;}
+.item-card img{width:100%;border-radius:15px;}
+.item-card h3{font-family:'Playfair Display',serif;margin:15px 0 5px;}
+.item-card span{display:block;font-weight:bold;margin:10px 0;}
+.item-card button{background:#E2B7A0;color:#6B4226;padding:10px 20px;border:none;border-radius:25px;cursor:pointer;font-weight:bold;transition:0.3s;}
+.item-card button:hover{background:#6B4226;color:#E2B7A0;}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="specials.html">Specials</a>
+<a href="coffee.html">Coffee</a>
+<a href="cake.html">Cake</a>
+<a href="bread.html">Bread</a>
+<a href="order.html">Order</a>
+<a href="events.html">Events</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+</nav>
+</header>
+
+<section>
+<h2 class="section-title">Our Breads</h2>
+<div class="items-grid">
+  <div class="item-card">
+    <img src="Baguette.jpg" alt="Baguette">
+    <h3>Baguette</h3>
+    <p>Classic French bread</p>
+    <span>₹90</span>
+    <button onclick="addToCart('Baguette',90)">Add to Cart</button>
+  </div>
+  <div class="item-card">
+    <img src="multigrain.jpg" alt="Multigrain Bread">
+    <h3>Multigrain Bread</h3>
+    <p>Healthy multigrain loaf</p>
+    <span>₹120</span>
+    <button onclick="addToCart('Multigrain Bread',120)">Add to Cart</button>
+  </div>
+  <div class="item-card">
+    <img src="Butter Croissant.jpg" alt="Croissant">
+    <h3>Butter Croissant</h3>
+    <p>Flaky and buttery</p>
+    <span>₹120</span>
+    <button onclick="addToCart('Butter Croissant',120)">Add to Cart</button>
+  </div>
+</div>
+</section>
+
+<footer>
+&copy; 2025 Ivory Bakery & Coffee | All Rights Reserved
+</footer>
+
+<script>
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let totalCount = 0;
+    cart.forEach(item => totalCount += item.quantity);
+    document.getElementById('cart-count').innerText = totalCount;
+}
+
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let itemIndex = cart.findIndex(item => item.name === name);
+    if(itemIndex > -1){
+        cart[itemIndex].quantity += 1;
+    } else {
+        cart.push({name: name, price: price, quantity: 1});
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart!");
+}
+
+updateCartCount();
+</script>
+</body>
+</html>

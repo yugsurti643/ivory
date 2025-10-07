@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - Ivory Bakery & Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:#FFF8E7;color:#6B4226;}
+header, footer{background:#6B4226;color:white;padding:20px 0;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+header nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+header nav a{text-decoration:none;color:white;font-weight:bold;transition:0.3s;}
+header nav a:hover{color:#E2B7A0;}
+section{padding:60px 20px;}
+.section-title{text-align:center;font-family:'Playfair Display',serif;font-size:2.5em;margin-bottom:40px;color:#6B4226;}
+.menu-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.item-card{background:#FFF1E6;border-radius:15px;overflow:hidden;box-shadow:5px 5px 15px rgba(0,0,0,0.1);transition:0.3s;}
+.item-card:hover{transform:translateY(-10px);box-shadow:10px 10px 20px rgba(0,0,0,0.2);}
+.item-card img{width:100%;height:200px;object-fit:cover;}
+.item-card h3{padding:15px;color:#6B4226;font-family:'Playfair Display',serif;}
+.item-card p{padding:0 15px 15px;color:#6B4226;}
+.item-card span{padding:0 15px 15px;font-weight:bold;}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="specials.html">Specials</a>
+<a href="coffee.html">Coffee</a>
+<a href="cake.html">Cake</a>
+<a href="bread.html">Bread</a>
+<a href="order.html">Order</a>
+<a href="events.html">Events</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+</nav>
+</header>
+
+<section>
+<h2 class="section-title">Our Menu</h2>
+<div class="menu-items">
+<div class="item-card">
+<img src="chocolatecake.jpg" alt="Chocolate Cake">
+<h3>Chocolate Cake</h3>
+<p>Rich and moist chocolate cake</p>
+<span>₹450</span>
+</div>
+<div class="item-card">
+<img src="cuppachino.jpg" alt="Cappuccino">
+<h3>Cappuccino</h3>
+<p>Freshly brewed frothy coffee</p>
+<span>₹180</span>
+</div>
+<div class="item-card">
+<img src="Butter Croissant.jpg" alt="Croissant">
+<h3>Butter Croissant</h3>
+<p>Flaky and buttery croissant</p>
+<span>₹120</span>
+</div>
+<div class="item-card">
+<img src="Baguette.jpg" alt="Baguette">
+<h3>Baguette</h3>
+<p>Classic French bread, fresh baked</p>
+<span>₹90</span>
+</div>
+</div>
+</section>
+
+<footer>
+&copy; 2025 Ivory Bakery & Coffee | All Rights Reserved
+</footer>
+</body>
+</html>

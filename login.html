@@ -1,0 +1,107 @@
+<?php
+session_start();
+include 'db_connect.php'; // make sure this file connects to your DB
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = trim($_POST['username']);
+    $password = $_POST['password'];
+    $remember = isset($_POST['remember']);
+
+    // Fetch user from database
+    $stmt = $conn->prepare("SELECT * FROM users WHERE username=? OR email=? LIMIT 1");
+    $stmt->bind_param("ss", $username, $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $user = $result->fetch_assoc();
+
+    // Use plain text password comparison for testing
+    if ($user && $password === $user['password']) {
+        // Set session variables
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['fullname'] = $user['fullname'];
+        $_SESSION['username'] = $user['username'];
+
+        // Remember Me cookie (7 days)
+        if ($remember) {
+            setcookie("remember_user", $user['username'], time() + (7 * 24 * 60 * 60), "/");
+        }
+
+        // Success popup and redirect
+        echo "<script>
+                alert('Login Successful! Welcome, " . htmlspecialchars($user['fullname']) . "');
+                window.location.href='index.php';
+              </script>";
+        exit();
+    } else {
+        echo "<script>
+                alert('Invalid username/email or password!');
+                window.location.href='login.php';
+              </script>";
+        exit();
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Ivory Bakery & Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:#FFF8E7;color:#6B4226;}
+header, footer{background:#6B4226;color:white;padding:20px 0;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+header nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+header nav a{text-decoration:none;color:white;font-weight:bold;transition:0.3s;}
+header nav a:hover{color:#E2B7A0;}
+form{max-width:400px;margin:60px auto;background:#FFF1E6;padding:30px;border-radius:15px;box-shadow:5px 5px 15px rgba(0,0,0,0.1);}
+form h2{font-family:'Playfair Display',serif;text-align:center;margin-bottom:30px;color:#6B4226;}
+input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc;}
+button{background:#E2B7A0;color:#6B4226;padding:12px 25px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;transition:0.3s;width:100%;}
+button:hover{background:#6B4226;color:#E2B7A0;}
+label{display:block;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="index.php">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="specials.html">Specials</a>
+<a href="coffee.html">Coffee</a>
+<a href="cake.html">Cake</a>
+<a href="bread.html">Bread</a>
+<a href="order.html">Order</a>
+<a href="events.html">Events</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+<a href="login.php">Login</a>
+<a href="signup.html">Sign Up</a>
+</nav>
+</header>
+
+<form action="login.php" method="POST">
+<h2>User Login</h2>
+
+<label for="username">Username or Email</label>
+<input type="text" name="username" id="username" placeholder="Username or Email" required>
+
+<label for="password">Password</label>
+<input type="password" name="password" id="password" placeholder="Password" required>
+
+<label><input type="checkbox" name="remember"> Remember Me</label>
+
+<button type="submit">Login</button>
+</form>
+
+<footer>
+&copy; 2025 Ivory Bakery & Coffee | All Rights Reserved
+</footer>
+
+</body>
+</html>

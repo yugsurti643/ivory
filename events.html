@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivory Bakery & Coffee - Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-color: #FFF8E7;
+  --text-color: #6B4226;
+  --section-bg: #FFF1E6;
+  --button-bg: #E2B7A0;
+  --button-text: #6B4226;
+}
+body{margin:0;font-family:'Roboto',sans-serif;background:var(--bg-color);color:var(--text-color);}
+header, footer{background:var(--text-color);color:white;padding:20px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+header a{color:white;text-decoration:none;font-weight:bold;margin:0 5px;}
+header a:hover{color:#E2B7A0;}
+h2{font-family:'Playfair Display',serif;text-align:center;margin-top:30px;}
+.container{max-width:1100px;margin:20px auto;padding:10px;}
+.card{background:var(--section-bg);padding:15px;margin:15px 0;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.pagination{text-align:center;margin-top:20px;}
+.page-btn{padding:8px 15px;margin:5px;background:var(--button-bg);border:none;color:var(--button-text);border-radius:15px;cursor:pointer;}
+.page-btn:hover{background:var(--button-text);color:var(--button-bg);}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-family:'Playfair Display', serif;font-size:40px;letter-spacing:2px;">Ivory</div>
+  <div style="font-family:'Playfair Display', serif;font-size:18px;color:#F5E1C7;letter-spacing:1px;">Coffee & Bakery</div>
+  <nav style="margin-top:10px;">
+    <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="specials.html">Specials</a>
+      <a href="coffee.html">Coffee</a>
+      <a href="cake.html">Cake</a>
+      <a href="bread.html">Bread</a>
+      <a href="order.html">Order</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="signup.html" id="signupLink">Sign Up</a>
+  </nav>
+</header>
+
+<h2>Upcoming Events & Student Profiles</h2>
+<div class="container" id="eventsContainer"></div>
+<div class="pagination" id="pagination"></div>
+
+<footer>
+&copy; 2025 Ivory Bakery & Coffee | All Rights Reserved
+</footer>
+
+<script>
+// ---------- Cart Count ----------
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let totalCount = 0;
+    cart.forEach(item => totalCount += item.quantity);
+    document.getElementById('cart-count').innerText = totalCount;
+}
+updateCartCount();
+
+// ---------- Login Session ----------
+function updateHeader(){
+    let sessionUser = JSON.parse(localStorage.getItem('currentUser'));
+    if(sessionUser){
+        document.getElementById('loginLink').style.display='none';
+        document.getElementById('signupLink').style.display='none';
+        let nav = document.querySelector('header nav');
+        let userSpan = document.createElement('span');
+        userSpan.innerText = "Hello, " + sessionUser.fullname;
+        userSpan.style.color='white';
+        userSpan.style.fontWeight='bold';
+        userSpan.style.marginLeft='10px';
+        nav.appendChild(userSpan);
+        let logoutBtn = document.createElement('a');
+        logoutBtn.href="#";
+        logoutBtn.innerText="Logout";
+        logoutBtn.style.color='white';
+        logoutBtn.style.fontWeight='bold';
+        logoutBtn.style.marginLeft='10px';
+        logoutBtn.onclick=function(){ localStorage.removeItem('currentUser'); location.reload(); }
+        nav.appendChild(logoutBtn);
+    }
+}
+updateHeader();
+
+// ---------- Embedded JSON Data ----------
+const eventsData = [
+  {"id":1,"title":"Coffee Brewing Workshop","date":"2025-10-15","description":"Learn the art of brewing the perfect coffee."},
+  {"id":2,"title":"Cake Decorating Contest","date":"2025-10-20","description":"Showcase your creative cake decorating skills."},
+  {"id":3,"title":"Bread Baking Class","date":"2025-10-25","description":"Master artisan bread baking techniques."},
+  {"id":4,"title":"Student Profile: Alice","date":"2025-09-30","description":"Alice loves designing cupcakes and lattes."},
+  {"id":5,"title":"Student Profile: Bob","date":"2025-09-28","description":"Bob specializes in sourdough and espresso."},
+  {"id":6,"title":"Coffee Tasting Event","date":"2025-11-01","description":"Taste different coffee blends from around the world."},
+  {"id":7,"title":"Chocolate Cake Workshop","date":"2025-11-05","description":"Learn to make rich chocolate cakes."},
+  {"id":8,"title":"Student Profile: Clara","date":"2025-09-25","description":"Clara is passionate about latte art."},
+  {"id":9,"title":"Holiday Special Menu Launch","date":"2025-12-01","description":"Introducing festive bakery specials."},
+  {"id":10,"title":"Coffee & Cake Pairing","date":"2025-12-05","description":"Discover the perfect coffee and cake combinations."}
+];
+
+const itemsPerPage = 3;
+let currentPage = 1;
+
+// ---------- Display Events ----------
+function displayEvents(page){
+  const container = document.getElementById('eventsContainer');
+  container.innerHTML='';
+  const start = (page-1)*itemsPerPage;
+  const end = start + itemsPerPage;
+  const paginatedItems = eventsData.slice(start,end);
+  paginatedItems.forEach(ev => {
+      let card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `<h3>${ev.title}</h3><p><strong>Date:</strong> ${ev.date}</p><p>${ev.description}</p>`;
+      container.appendChild(card);
+  });
+  displayPagination();
+}
+
+// ---------- Display Pagination ----------
+function displayPagination(){
+  const pages = Math.ceil(eventsData.length/itemsPerPage);
+  const pagination = document.getElementById('pagination');
+  pagination.innerHTML='';
+  for(let i=1;i<=pages;i++){
+      let btn = document.createElement('button');
+      btn.className='page-btn';
+      btn.innerText=i;
+      if(i===currentPage) btn.style.background='#6B4226';
+      btn.onclick=()=>{currentPage=i;displayEvents(currentPage);}
+      pagination.appendChild(btn);
+  }
+}
+
+// Initialize page
+displayEvents(currentPage);
+</script>
+
+</body>
+</html>
